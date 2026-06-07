@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>กระดานจ้างวานทหารรับจ้างแห่งอาณาจักรต่างโลก</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap');
+*{font-family:'Sarabun',sans-serif;}
+
+/* ── Wood plank body ── */
+body{background:#1e110b;min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.15) 0px,rgba(0,0,0,.15) 2px,transparent 2px,transparent 160px),
+    linear-gradient(to bottom,#2b1a10,#160c07);
+  pointer-events:none;z-index:0;}
+.content-wrap{position:relative;z-index:1;}
+
+/* ── Aged parchment cards ── */
+.card{
+  background:linear-gradient(135deg,#f4ecd8 0%,#e2d1b0 100%);
+  color:#2c1a11;
+  border:1px solid rgba(100,60,20,.4);
+  box-shadow:2px 3px 8px rgba(0,0,0,.5),4px 6px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,240,200,.5);
+  transform:rotate(var(--card-rot,0deg));
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.card:hover{transform:rotate(0deg) scale(1.003);box-shadow:4px 6px 24px rgba(0,0,0,.6);}
+.header-glow{background:linear-gradient(135deg,#f4ecd8,#e8d5aa);border:1px solid rgba(160,100,30,.5);box-shadow:2px 3px 8px rgba(0,0,0,.5);}
+.title-gradient{background:linear-gradient(90deg,#78350f,#b45309 30%,#451a03 55%,#a16207 80%,#78350f);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+/* Dark leather card headers */
+.card-header    {background:linear-gradient(90deg,#3d1f0a,#2a1508);border-bottom:2px solid rgba(160,100,30,.5);}
+.sim-card-header{background:linear-gradient(90deg,#3d1f0a,#2a1508);border-bottom:2px solid rgba(160,100,30,.5);}
+.res-card-header{background:linear-gradient(90deg,#193819,#0b240b);border-bottom:2px solid rgba(60,140,80,.5);}
+.pov-card-header{background:linear-gradient(90deg,#3d2a0a,#2a1a05);border-bottom:2px solid rgba(180,120,30,.5);}
+.povres-card-header{background:linear-gradient(90deg,#1e330e,#142407);border-bottom:2px solid rgba(120,160,60,.5);}
+.hist-card-header{background:linear-gradient(90deg,#2a1f0a,#1a1205);border-bottom:2px solid rgba(120,80,20,.4);}
+
+/* Global parchment typography */
+.card{color:#2c1a11;}
+.card > .p-6 p.text-slate-400,.card > .p-6 p.text-slate-500{color:#57534e!important;}
+
+/* Card headers are dark leather — keep text light inside them */
+.card-header *,.sim-card-header *,.res-card-header *,.pov-card-header *,.povres-card-header *,.hist-card-header *{color:inherit!important;}
+.card-header,.sim-card-header,.pov-card-header,.hist-card-header{color:#f4ecd8;}
+.res-card-header,.povres-card-header{color:#e2f4e8;}
+
+/* Override JS-generated Tailwind colors inside parchment cards for perfect visibility */
+.card .text-indigo-300{color:#282566!important;}
+.card .text-amber-300{color:#78350f!important;}
+.card .text-yellow-300{color:#713f12!important;}
+.card .text-emerald-300{color:#064e3b!important;}
+.card .text-red-300{color:#7f1d1d!important;}
+.card .text-purple-300{color:#4c1d95!important;}
+.card .text-slate-400{color:#57534e!important;}
+.card .text-slate-500{color:#44403c!important;}
+.card .text-white{color:#1c0a02!important;}
+.card .text-slate-200{color:#3f2e1e!important;}
+.card .text-slate-300{color:#44321f!important;}
+.card .text-red-400{color:#991b1b!important;}
+.card .text-amber-200\/80{color:#78350f!important;}
+.card .text-amber-200\/50{color:#854d0e!important;}
+.card .text-amber-200\/40{color:#92400e!important;}
+.card .text-slate-600{color:#57534e!important;}
+.card .empty-state{color:#8c6d50!important;}
+
+/* ── Badges ── */
+.badge-ssr{background:linear-gradient(135deg,#78350f,#92400e);border:1px solid #fbbf24;color:#fde68a;}
+.badge-sr {background:linear-gradient(135deg,#4c1d95,#5b21b6);border:1px solid #a78bfa;color:#ddd6fe;}
+.badge-r  {background:linear-gradient(135deg,#1e3a5f,#1e40af);border:1px solid #60a5fa;color:#bfdbfe;}
+.badge-n  {background:linear-gradient(135deg,#1e293b,#334155);border:1px solid #64748b;color:#cbd5e1;}
+
+/* ── Inputs ── */
+.rate-input,.styled-input{background:rgba(255,248,230,.85);border:1px solid rgba(120,70,20,.5);color:#1c0a02;font-weight:600;transition:border-color .2s,box-shadow .2s;}
+.styled-input::placeholder{color:rgba(120,90,70,.6);}
+.styled-input:focus,.rate-input:focus{outline:none;border-color:#78350f;box-shadow:0 0 0 3px rgba(120,53,15,.2);}
+.ssr-border:focus{border-color:#92400e!important;}
+.sr-border:focus {border-color:#5b21b6!important;}
+.r-border:focus  {border-color:#1e40af!important;}
+.n-border:focus  {border-color:#334155!important;}
+.input-error{border-color:#b91c1c!important;background:rgba(254,226,226,.7)!important;}
+
+.styled-select{background:rgba(255,248,230,.85);border:1px solid rgba(120,70,20,.5);color:#1c0a02;font-weight:600;appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%2378350f' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;background-size:16px;padding-right:36px;}
+.styled-select option{background:#f4ecd8;color:#2c1a11;}
+.freeroll-field{background:rgba(255,248,230,.85);border:1px solid rgba(120,70,20,.5);color:#1c0a02;font-weight:600;border-radius:.5rem;padding:.5rem .75rem;font-size:.9rem;width:100px;text-align:center;}
+
+/* ── Indicators & Alerts ── */
+.total-ok  {background:rgba(4,120,87,.15);border-color:#047857;color:#064e3b;}
+.total-warn{background:rgba(185,28,28,.12);border-color:#b91c1c;color:#7f1d1d;}
+.alert-error  {background:rgba(185,28,28,.12);border:1px solid #b91c1c;color:#7f1d1d;}
+.alert-warning{background:rgba(234,179,8,.15);border:1px solid #ca8a04;color:#713f12;}
+.sim-blocker{background:rgba(185,28,28,.1);border:1px solid rgba(185,28,28,.4);color:#7f1d1d;border-radius:.75rem;padding:.75rem 1rem;font-size:.82rem;font-weight:600;}
+
+/* ── Buttons ── */
+.btn-primary{background:linear-gradient(135deg,#d97706,#b45309);border:1px solid #fbbf24;color:#fff;transition:all .2s;}
+.btn-primary:hover:not(:disabled){background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 0 16px rgba(251,191,36,.45);}
+.btn-summon{background:linear-gradient(135deg,#3730a3,#4338ca);border:1px solid #6366f1;color:#fff;font-size:1rem;font-weight:700;transition:all .2s;}
+.btn-summon:hover:not(:disabled){background:linear-gradient(135deg,#4338ca,#4f46e5);box-shadow:0 0 20px rgba(99,102,241,.4);transform:translateY(-1px);}
+.btn-pov{background:linear-gradient(135deg,#7c2d12,#9a3412);border:1px solid #ea580c;color:#fff;font-size:1rem;font-weight:700;transition:all .2s;}
+.btn-pov:hover:not(:disabled){background:linear-gradient(135deg,#9a3412,#ea580c);box-shadow:0 0 20px rgba(234,88,12,.4);transform:translateY(-1px);}
+.btn-csv{background:linear-gradient(135deg,#065f46,#047857);border:1px solid #059669;color:#fff;transition:all .2s;}
+.btn-csv:hover:not(:disabled){box-shadow:0 0 14px rgba(4,120,87,.4);}
+.btn-danger{background:#991b1b;border:1px solid #b91c1c;color:#fff;transition:all .2s;}
+.btn-danger:hover{background:#b91c1c;}
+
+/* ── Table & Layout Controls ── */
+.tbl-row{transition:background .15s;}
+.tbl-row:hover{background:rgba(120,70,20,.08);}
+.divider{border-color:rgba(120,70,20,.25);}
+.stat-chip{background:rgba(120,70,20,.12);border:1px solid rgba(120,70,20,.3);border-radius:9999px;padding:2px 12px;font-size:.75rem;color:#1c0a02;font-weight:600;}
+.editing-row{background:rgba(217,119,6,.12)!important;}
+.acc-bar-wrap{height:8px;background:rgba(120,70,20,.15);border-radius:9999px;min-width:60px;}
+.acc-bar{height:8px;border-radius:9999px;transition:width .5s ease;}
+.delta-ok{color:#064e3b!important;}.delta-mid{color:#854d0e!important;}.delta-off{color:#991b1b!important;}
+
+/* ── Visual dual-bar chart ── */
+.chart-row{display:flex;align-items:center;gap:.75rem;padding:.5rem 0;}
+.chart-label{min-width:70px;flex-shrink:0;}
+.chart-bars{flex:1;display:flex;flex-direction:column;gap:6px;}
+.chart-track{height:10px;background:rgba(120,70,20,.15);border-radius:9999px;position:relative;overflow:hidden;}
+.chart-fill-theory{height:100%;border-radius:9999px;opacity:.4;transition:width .6s ease;}
+.chart-fill-actual{height:100%;border-radius:9999px;transition:width .6s ease;}
+.chart-fill-ssr-t{background:#b45309;}.chart-fill-ssr-a{background:linear-gradient(90deg,#fbbf24,#d97706);}
+.chart-fill-sr-t {background:#6d28d9;}.chart-fill-sr-a {background:linear-gradient(90deg,#a78bfa,#6d28d9);}
+.chart-fill-r-t  {background:#1d4ed8;}.chart-fill-r-a  {background:linear-gradient(90deg,#60a5fa,#1e40af);}
+.chart-fill-n-t  {background:#475569;}.chart-fill-n-a  {background:linear-gradient(90deg,#94a3b8,#334155);}
+.chart-pct{min-width:95px;text-align:right;font-size:.75rem;font-weight:600;color:#2c1a11;}
+
+/* ── Roster Grid ── */
+.roster-card{background:rgba(255,248,230,.7);border:1px solid rgba(120,70,20,.25);border-radius:.75rem;padding:.75rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem;transition:all .15s;}
+.roster-card:hover{background:#fff;transform:scale(1.015);box-shadow:0 4px 12px rgba(120,70,20,.15);}
+.roster-card-ssr{border-color:rgba(146,64,14,.4);background:rgba(254,243,199,.6);}
+.roster-card-sr {border-color:rgba(91,33,182,.3);background:rgba(243,232,255,.6);}
+.roster-card-r  {border-color:rgba(29,78,216,.3);background:rgba(219,234,254,.6);}
+.roster-card-n  {border-color:rgba(87,83,78,.3);background:rgba(245,245,244,.7);}
+.roster-count{background:rgba(120,70,20,.12);border-radius:9999px;padding:2px 10px;font-size:.75rem;font-weight:700;white-space:nowrap;color:#1c0a02;}
+
+/* ── Toggles ── */
+.toggle-wrap{display:flex;align-items:center;gap:.75rem;cursor:pointer;}
+.toggle-track{width:44px;height:24px;background:rgba(120,70,20,.2);border:1px solid rgba(120,70,20,.4);border-radius:9999px;position:relative;transition:background .2s;}
+.toggle-track.on{background:#d97706;border-color:#b45309;}
+.toggle-track.pity-on{background:#4f46e5;border-color:#3730a3;}
+.toggle-thumb{width:18px;height:18px;background:#f4ecd8;border-radius:9999px;position:absolute;top:2px;left:2px;transition:transform .2s;}
+.toggle-track.on .toggle-thumb{transform:translateX(20px);}
+.toggle-track.pity-on .toggle-thumb{transform:translateX(20px);}
+
+/* ── Custom Cards ── */
+.pity-card{background:rgba(79,70,229,.07);border:1px solid rgba(99,102,241,.3);border-radius:1rem;padding:1.25rem;}
+.pity-info{background:rgba(238,242,255,.8);border:1px solid rgba(165,180,252,.5);border-radius:.75rem;padding:.75rem 1rem;font-size:.82rem;color:#1e1b4b;font-weight:500;line-height:1.6;}
+.freeroll-card{background:rgba(217,119,6,.06);border:1px solid rgba(217,119,6,.3);border-radius:1rem;padding:1.25rem;}
+.chance-bar-wrap{height:10px;background:rgba(120,70,20,.15);border-radius:9999px;}
+.chance-bar-green{height:10px;border-radius:9999px;background:linear-gradient(90deg,#059669,#10b981);transition:width .6s ease;}
+.chance-bar-red  {height:10px;border-radius:9999px;background:linear-gradient(90deg,#dc2626,#f87171);transition:width .6s ease;}
+.insight-box{background:rgba(254,251,232,.8);border:1px solid rgba(234,179,8,.5);border-radius:1rem;padding:1.25rem 1.5rem;font-size:.93rem;line-height:1.7;color:#451a03;}
+.insight-box strong{color:#92400e;font-weight:700;}
+
+/* ── History Items ── */
+.history-item{border-radius:.875rem;padding:1rem 1.25rem;border:1px solid rgba(120,70,20,.3);transition:all .2s ease;}
+.history-item:hover{transform:scale(1.005);box-shadow:0 6px 16px rgba(0,0,0,.15);}
+.history-single{background:rgba(255,255,255,.4);border-color:rgba(120,70,20,.25);}
+.history-monte {background:rgba(254,243,199,.4);border-color:rgba(217,119,6,.25);}
+.history-badge{display:inline-flex;align-items:center;gap:.35rem;padding:2px 10px;border-radius:9999px;font-size:.72rem;font-weight:700;}
+.history-badge-single{background:#e0e7ff;color:#312e81;border:1px solid #c7d2fe;}
+.history-badge-monte {background:#fef3c7;color:#78350f;border:1px solid #fde68a;}
+.history-badge-pity  {background:#d1fae5;color:#065f46;border:1px solid #a7f3d0;}
+.pity-tag{display:inline-flex;align-items:center;gap:.25rem;padding:2px 8px;border-radius:9999px;font-size:.68rem;font-weight:700;background:#e0e7ff;color:#3730a3;border:1px solid #c7d2fe;}
+
+/* ── Animations ── */
+@keyframes flashIn{0%{opacity:0;transform:scale(.96) translateY(8px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.animate-flash{animation:flashIn .35s ease forwards;}
+@keyframes slideIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+.animate-slide-in{animation:slideIn .3s ease forwards;}
+@keyframes goldPulse{0%,100%{box-shadow:0 0 0 0 rgba(217,119,6,.4)}50%{box-shadow:0 0 0 8px rgba(217,119,6,0)}}
+.pulse-gold{animation:goldPulse 1.8s ease-in-out 3;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{width:20px;height:20px;border:3px solid rgba(120,70,20,.2);border-top-color:#78350f;border-radius:50%;animation:spin .7s linear infinite;display:inline-block;}
+</style>
+</head>
+<body>
+<div class="content-wrap max-w-5xl mx-auto px-4 py-8 space-y-6">
+
+<!-- ══ HEADER ══ -->
+<header class="card header-glow rounded-2xl p-8 text-center relative overflow-hidden">
+  <div class="absolute top-4 left-4 text-2xl opacity-40">⚔️</div>
+  <div class="absolute top-4 right-4 text-2xl opacity-40">🛡️</div>
+  <div class="absolute bottom-4 left-4 text-2xl opacity-40">🏰</div>
+  <div class="absolute bottom-4 right-4 text-2xl opacity-40">📜</div>
+  <div class="text-4xl mb-3">📋</div>
+  <h1 class="title-gradient text-3xl md:text-4xl font-extrabold tracking-tight leading-tight mb-2">กระดานจ้างวานทหารรับจ้างแห่งอาณาจักรต่างโลก</h1>
+  <p class="text-amber-950/80 text-sm md:text-base max-w-2xl mx-auto font-medium leading-relaxed">
+    จำลองอัตราดรอปและความน่าจะเป็น · กำหนดเกณฑ์ยศทหาร · จัดการทำเนียบ · โพสต์ใบจ้างวาน · Monte Carlo · ระบบตราประทับการันตี · ส่งออก CSV
+  </p>
+  <div class="inline-flex items-center gap-2 mt-4 px-5 py-2 rounded-full text-xs font-bold shadow-md"
+       style="background:#451a03; border:1px solid #92400e; color:#fef3c7;">
+    ⚔ ระบบจ้างวาน — ครบ 4 เฟส · ตราประทับกิลด์แห่งต่างโลก ⚔
+  </div>
+</header>
+
+<!-- ══ GLOBAL VALIDATION BANNER ══ -->
+<div id="globalValidationBanner" class="hidden alert-error rounded-xl px-5 py-4 flex items-start gap-3">
+  <span class="text-xl mt-0.5 flex-shrink-0">⚠️</span>
+  <div>
+    <p class="font-bold text-sm mb-1">⚠ ตรวจพบปัญหาในทำเนียบทหารรับจ้าง!</p>
+    <ul id="globalValidationList" class="text-sm space-y-0.5 list-disc list-inside"></ul>
+  </div>
+</div>
+
+<!-- ══ SECTION 1 · RATE SETTINGS ══ -->
+<section class="card rounded-2xl overflow-hidden" style="--card-rot:-0.35deg">
+  <div class="card-header px-6 py-4 flex items-center justify-between flex-wrap gap-3">
+    <div class="flex items-center gap-3">
+      <span class="text-xl">📋</span>
+      <div>
+        <h2 class="text-white font-bold text-lg leading-tight">กำหนดอัตราเกณฑ์ยศทหารรับจ้าง</h2>
+        <p class="text-amber-100/70 text-xs">ระบุเปอร์เซ็นต์โอกาสปรากฏตัวของแต่ละยศ (รวมต้องเท่ากับ 100%)</p>
+      </div>
+    </div>
+    <div id="totalIndicator" class="flex items-center gap-2 px-4 py-2 rounded-xl border text-sm font-semibold transition-all duration-300">
+      <span id="totalIcon">⚡</span><span>รวม: <span id="totalValue">100</span>%</span>
+    </div>
+  </div>
+  <div class="p-6 space-y-5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <!-- SSR -->
+      <div class="rounded-xl p-4 space-y-3 transition-all duration-200 hover:scale-[1.01]" style="background:rgba(120,53,15,.08);border:1px solid rgba(146,64,14,.25)">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2"><span class="badge-ssr text-xs font-bold px-2.5 py-0.5 rounded-full">SSR</span><span class="text-amber-900 font-bold text-xs">Rank S — วีรบุรุษไร้พ่าย</span></div>
+          <span class="text-amber-800 text-xs font-medium" data-tooltip="อัตราสูงสุดที่แนะนำคือ 5%">👑 หายากมาก</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <input id="rate-ssr" type="number" min="0" max="100" step="0.1" value="1" class="rate-input ssr-border w-24 rounded-lg px-3 py-2 text-sm font-mono" onchange="onRateChange()" oninput="onRateChange()"/>
+          <span class="text-amber-900 text-sm font-bold">%</span>
+          <div class="flex-1 rate-bar-wrap"><div id="bar-ssr" class="rate-bar rate-bar-ssr" style="width:1%"></div></div>
+        </div>
+        <p class="text-amber-900/70 text-xs font-medium">ทหารรับจ้างใน SSR: <span id="count-ssr" class="font-bold">0</span> คน</p>
+      </div>
+      <!-- SR -->
+      <div class="rounded-xl p-4 space-y-3 transition-all duration-200 hover:scale-[1.01]" style="background:rgba(76,29,149,.06);border:1px solid rgba(91,33,182,.25)">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2"><span class="badge-sr text-xs font-bold px-2.5 py-0.5 rounded-full">SR</span><span class="text-purple-900 font-bold text-xs">Rank A — ยอดนักล่า</span></div>
+          <span class="text-purple-800 text-xs font-medium">✨ 不ค่อยพบ</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <input id="rate-sr" type="number" min="0" max="100" step="0.1" value="9" class="rate-input sr-border w-24 rounded-lg px-3 py-2 text-sm font-mono" onchange="onRateChange()" oninput="onRateChange()"/>
+          <span class="text-purple-900 text-sm font-bold">%</span>
+          <div class="flex-1 rate-bar-wrap"><div id="bar-sr" class="rate-bar rate-bar-sr" style="width:9%"></div></div>
+        </div>
+        <p class="text-purple-900/70 text-xs font-medium">ทหารรับจ้างใน SR: <span id="count-sr" class="font-bold">0</span> คน</p>
+      </div>
+      <!-- R -->
+      <div class="rounded-xl p-4 space-y-3 transition-all duration-200 hover:scale-[1.01]" style="background:rgba(30,58,138,.06);border:1px solid rgba(30,58,138,.25)">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2"><span class="badge-r text-xs font-bold px-2.5 py-0.5 rounded-full">R</span><span class="text-blue-900 font-bold text-xs">Rank B — ทหารฝีมือดี</span></div>
+          <span class="text-blue-800 text-xs font-medium">🔵 พบบ่อย</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <input id="rate-r" type="number" min="0" max="100" step="0.1" value="30" class="rate-input r-border w-24 rounded-lg px-3 py-2 text-sm font-mono" onchange="onRateChange()" oninput="onRateChange()"/>
+          <span class="text-blue-900 text-sm font-bold">%</span>
+          <div class="flex-1 rate-bar-wrap"><div id="bar-r" class="rate-bar rate-bar-r" style="width:30%"></div></div>
+        </div>
+        <p class="text-blue-900/70 text-xs font-medium">ทหารรับจ้างใน R: <span id="count-r" class="font-bold">0</span> คน</p>
+      </div>
+      <!-- N -->
+      <div class="rounded-xl p-4 space-y-3 transition-all duration-200 hover:scale-[1.01]" style="background:rgba(87,83,78,.08);border:1px solid rgba(87,83,78,.25)">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2"><span class="badge-n text-xs font-bold px-2.5 py-0.5 rounded-full">N</span><span class="text-stone-900 font-bold text-xs">Rank C — ทหารเกณฑ์ใหม่</span></div>
+          <span class="text-stone-700 text-xs font-medium">🌑 พบมากที่สุด</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <input id="rate-n" type="number" min="0" max="100" step="0.1" value="60" class="rate-input n-border w-24 rounded-lg px-3 py-2 text-sm font-mono" onchange="onRateChange()" oninput="onRateChange()"/>
+          <span class="text-stone-900 text-sm font-bold">%</span>
+          <div class="flex-1 rate-bar-wrap"><div id="bar-n" class="rate-bar rate-bar-n" style="width:60%"></div></div>
+        </div>
+        <p class="text-stone-900/70 text-xs font-medium">ทหารรับจ้างใน N: <span id="count-n" class="font-bold">0</span> คน</p>
+      </div>
+    </div>
+    <div id="rateWarnings" class="hidden alert-warning rounded-xl px-4 py-3 text-sm space-y-1"></div>
+  </div>
+</section>
+
+<!-- ══ SECTION 2 · CHARACTER POOL ══ -->
+<section class="card rounded-2xl overflow-hidden" style="--card-rot:0.3deg">
+  <div class="card-header px-6 py-4 flex items-center justify-between flex-wrap gap-3">
+    <div class="flex items-center gap-3">
+      <span class="text-xl">⚔️</span>
+      <div>
+        <h2 class="text-white font-bold text-lg leading-tight">ทำเนียบรายชื่อทหารรับจ้างในสังกัด</h2>
+        <p class="text-amber-100/70 text-xs">ขึ้นทะเบียนและจัดการรายชื่อทหารรับจ้างและนักล่าที่พร้อมรับภารกิจ</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <span class="stat-chip">SSR <span id="chip-ssr">0</span></span>
+      <span class="stat-chip">SR <span id="chip-sr">0</span></span>
+      <span class="stat-chip">R <span id="chip-r">0</span></span>
+      <span class="stat-chip">N <span id="chip-n">0</span></span>
+      <span class="stat-chip">รวม <span id="chip-total">0</span></span>
+    </div>
+  </div>
+  <div class="px-6 py-5 border-b divider space-y-4">
+    <p class="text-stone-700 text-xs font-bold uppercase tracking-wider"><span id="formModeLabel">📜 ขึ้นทะเบียนทหารรับจ้าง/นักล่าใหม่</span></p>
+    <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-end">
+      <div class="flex-1 space-y-1">
+        <label class="text-stone-800 text-xs font-bold">ชื่อทหารรับจ้าง / นักล่า</label>
+        <input id="charName" type="text" placeholder="ระบุนามแฝงหรือชื่อเรียกขาน..." class="styled-input w-full rounded-lg px-3 py-2.5 text-sm" onkeydown="if(event.key==='Enter')submitCharacter()"/>
+        <p id="charNameError" class="text-red-900 text-xs font-bold hidden">⚠ กรุณาระบุชื่อทหารรับจ้าง</p>
+      </div>
+      <div class="space-y-1" style="min-width:180px">
+        <label class="text-stone-800 text-xs font-bold">ยศ / ระดับความสามารถ</label>
+        <select id="charRarity" class="styled-select w-full rounded-lg px-3 py-2.5 text-sm">
+          <option value="SSR">👑 SSR — Rank S วีรบุรุษไร้พ่าย</option>
+          <option value="SR">✨ SR — Rank A ยอดนักล่า</option>
+          <option value="R">🔵 R — Rank B ทหารฝีมือดี</option>
+          <option value="N" selected>🌑 N — Rank C ทหารเกณฑ์ใหม่</option>
+        </select>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="submitCharacter()" class="btn-primary px-5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap"><span id="submitBtnLabel">📌 ขึ้นทะเบียนทหารรับจ้าง</span></button>
+        <button id="cancelEditBtn" onclick="cancelEdit()" class="btn-cancel px-4 py-2.5 rounded-lg text-sm font-semibold hidden">ยกเลิก</button>
+      </div>
+    </div>
+  </div>
+  <div class="px-6 py-5 overflow-x-auto">
+    <table class="w-full text-sm min-w-[520px]">
+      <thead><tr class="border-b divider text-stone-800">
+        <th class="text-left font-bold pb-3 pr-4 w-8">#</th>
+        <th class="text-left font-bold pb-3 pr-4">ชื่อทหารรับจ้าง / นักล่า</th>
+        <th class="text-left font-bold pb-3 pr-4 w-32">ยศ</th>
+        <th class="text-right font-bold pb-3 w-40">การจัดการ</th>
+      </tr></thead>
+      <tbody id="charTableBody"></tbody>
+    </table>
+    <div id="emptyState" class="hidden text-center py-10 empty-state">
+      <div class="text-4xl mb-3">📭</div>
+      <p class="font-bold">กระดานทำเนียบยังว่างเปล่า</p>
+      <p class="text-xs mt-1">ขึ้นทะเบียนทหารรับจ้างด้านบนเพื่อเริ่มต้น</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 3 · SINGLE SIMULATION INPUT ══ -->
+<section class="card rounded-2xl overflow-hidden" style="--card-rot:-0.25deg">
+  <div class="sim-card-header px-6 py-4 flex items-center gap-3">
+    <span class="text-xl">📜</span>
+    <div>
+      <h2 class="text-white font-bold text-lg leading-tight">โพสต์ใบจ้างวานภารกิจ</h2>
+      <p class="text-amber-100/70 text-xs">กำหนดจำนวนและค่าหัวสัญญา จากนั้นกด "ออกคำสั่งตราประทับกิลด์" เพื่อเริ่มจำลอง</p>
+    </div>
+  </div>
+  <div class="p-6 space-y-5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div class="space-y-2">
+        <label class="text-stone-800 text-sm font-bold">🎲 จำนวนใบจ้างวานที่ออก (ครั้ง)</label>
+        <input id="simRolls" type="number" min="1" step="1" value="10" class="styled-input w-full rounded-lg px-4 py-3 text-base font-mono" oninput="onSimInputChange()"/>
+        <p id="simRollsError" class="text-red-900 text-xs font-bold hidden">⚠ จำนวนครั้งต้องมากกว่า 0</p>
+      </div>
+      <div class="space-y-2">
+        <label class="text-stone-800 text-sm font-bold">💰 ค่าหัวสัญญาจ้าง (ทอง/ครั้ง)</label>
+        <input id="simPrice" type="number" min="0" step="1" value="100" class="styled-input w-full rounded-lg px-4 py-3 text-base font-mono" oninput="onSimPriceChange()"/>
+        <p id="simPriceError" class="text-red-900 text-xs font-bold hidden">⚠ ค่าธรรมเนียมต้องไม่ติดลบ</p>
+      </div>
+    </div>
+    <!-- PITY SYSTEM TOGGLE -->
+    <div class="pity-card space-y-3">
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <div class="flex items-center gap-3">
+          <span class="text-xl">✨</span>
+          <div>
+            <p class="text-indigo-950 font-bold text-sm">✨ เปิดใช้งานตราประทับการันตี (Pity System)</p>
+            <p class="text-stone-600 text-xs">ออกใบจ้างวาน 90 ครั้งโดยไม่ได้ Rank S → ครั้งที่ 90 การันตีได้ Rank S ทันที</p>
+          </div>
+        </div>
+        <label class="toggle-wrap" onclick="togglePity()">
+          <div id="pityTrack" class="toggle-track"><div class="toggle-thumb"></div></div>
+          <span id="pityToggleText" class="text-stone-500 text-sm font-semibold">ปิดใช้งาน</span>
+        </label>
+      </div>
+      <div id="pityInfo" class="pity-info hidden">
+        ⚜ ตราประทับการันตีเปิดอยู่: หากออกใบจ้างวานไม่ได้ Rank S ติดต่อกัน 89 ครั้ง ใบที่ 90 จะได้ Rank S แน่นอน — ตัวนับรีเซ็ตทันทีที่ได้ Rank S และรีเซ็ตต้นรอบในโหมด Monte Carlo
+      </div>
+    </div>
+    <div id="simBlockerPool" class="sim-blocker hidden">🔒 ไม่สามารถโพสต์ใบจ้างวานได้ — ทำเนียบทหารมีปัญหา กรุณาแก้ไขด้านบนก่อน</div>
+    <div id="simBlockerRate" class="sim-blocker hidden">🔒 ไม่สามารถโพสต์ใบจ้างวานได้ — ผลรวมอัตราเกณฑ์ยศต้องเท่ากับ 100% พอดี</div>
+    <button id="summonBtn" onclick="runSimulation()" class="btn-summon w-full py-4 rounded-xl flex items-center justify-center gap-3 shadow-md">
+      <span class="text-2xl">⚔️</span><span>ออกคำสั่งตราประทับกิลด์</span>
+    </button>
+  </div>
+</section>
+
+<!-- ══ SECTION 3 RESULTS ══ -->
+<section id="resultsDashboard" class="hidden card rounded-2xl overflow-hidden animate-flash">
+  <div class="res-card-header px-6 py-4 flex items-center justify-between flex-wrap gap-3">
+    <div class="flex items-center gap-3">
+      <span class="text-xl">📊</span>
+      <div>
+        <h2 class="text-white font-bold text-lg leading-tight">รายงานผลการออกใบจ้างวาน</h2>
+        <p id="resultSubtitle" class="text-emerald-100/80 text-xs">ผลการจำลองล่าสุด</p>
+      </div>
+    </div>
+    <button onclick="exportSingleCSV()" class="btn-csv px-5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 shadow">
+      <span>💾</span><span>ดาวน์โหลดบันทึกทะเบียนสัญญา (CSV)</span>
+    </button>
+  </div>
+  <div class="p-6 space-y-8">
+    <!-- Stat Cards -->
+    <div>
+      <p class="text-stone-700 text-xs font-bold uppercase tracking-wider mb-3">📋 Сรุปภาพรวมการออกใบจ้างวาน</p>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="stat-card stat-card-total"><div class="stat-card-icon">📜</div><div class="stat-card-value" id="sc-total">—</div><div class="stat-card-label">จำนวนใบจ้างวานที่ออกทั้งหมด (ครั้ง)</div></div>
+        <div class="stat-card stat-card-gold"> <div class="stat-card-icon">💰</div><div class="stat-card-value" id="sc-gold">—</div><div class="stat-card-label">งบประมาณค่าหัวที่จ่ายไป</div></div>
+        <div id="sc-ssr-card" class="stat-card stat-card-ssr"><div class="stat-card-icon">👑</div><div class="stat-card-value" id="sc-ssr">—</div><div class="stat-card-label">ทหาร Rank S (SSR) ที่ได้รับสมัคร</div></div>
+        <div class="stat-card stat-card-common"><div class="stat-card-icon">🏆</div><div class="stat-card-value text-2xl" id="sc-common">—</div><div class="stat-card-label">ยศที่พบมากที่สุดในรอบนี้</div></div>
+      </div>
+    </div>
+    <!-- Visual Dual-Bar Chart -->
+    <div>
+      <p class="text-stone-700 text-xs font-bold uppercase tracking-wider mb-1">📊 แผนภูมิเปรียบเทียบอัตราดรอป</p>
+      <div class="flex items-center gap-4 mb-3">
+        <div class="flex items-center gap-1.5"><div style="width:14px;height:6px;border-radius:9999px;background:rgba(120,70,20,.3)"></div><span class="text-stone-600 text-xs font-medium">อัตราทฤษฎี</span></div>
+        <div class="flex items-center gap-1.5"><div style="width:14px;height:6px;border-radius:9999px;background:linear-gradient(90deg,#fbbf24,#b45309)"></div><span class="text-stone-700 text-xs font-bold">อัตราที่สุ่มได้จริง</span></div>
+        <span id="pityActiveTag" class="pity-tag hidden">✨ ระบบการันตีเปิด</span>
+      </div>
+      <div id="chartContainer" class="space-y-1 rounded-xl p-4" style="background:rgba(120,70,20,.04);border:1px solid rgba(120,70,20,.15)"></div>
+    </div>
+    <!-- Comparison Table -->
+    <div>
+      <p class="text-stone-700 text-xs font-bold uppercase tracking-wider mb-3">🔬 ตารางเปรียบเทียบสถิติ</p>
+      <div class="overflow-x-auto rounded-xl" style="border:1px solid rgba(120,70,20,.2)">
+        <table class="w-full text-sm min-w-[500px]">
+          <thead><tr style="background:rgba(120,70,20,.05); color:#2c1a11;">
+            <th class="text-left font-bold px-4 py-3">ระดับความหายาก</th>
+            <th class="text-right font-bold px-4 py-3">อัตราเป้าหมาย (%)</th>
+            <th class="text-right font-bold px-4 py-3">จำนวนที่สุ่มได้</th>
+            <th class="text-right font-bold px-4 py-3 hidden sm:table-cell">อัตราที่ได้จริง (%)</th>
+            <th class="text-right font-bold px-4 py-3">∆ ส่วนต่าง</th>
+          </tr></thead>
+          <tbody id="compTableBody"></tbody>
+        </table>
+      </div>
+      <p class="text-stone-600 text-xs mt-2">* ∆ คือส่วนต่างจากอัตราเป้าหมาย ยิ่งใกล้ 0% ยิ่งแม่นยำ</p>
+    </div>
+    <!-- Roster Grid -->
+    <div>
+      <p class="text-stone-700 text-xs font-bold uppercase tracking-wider mb-3">🗡️ รายชื่อทหารรับจ้างที่ตอบรับสัญญา</p>
+      <div id="rosterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+      <div id="rosterEmpty" class="hidden text-center py-6 empty-state text-sm">ยังไม่มีทหารรับจ้างตอบรับสัญญา</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 4 · PLAYER POV ══ -->
+<section class="card rounded-2xl overflow-hidden" style="--card-rot:0.4deg">
+  <div class="pov-card-header px-6 py-4 flex items-center gap-3">
+    <span class="text-2xl">👑</span>
+    <div>
+      <h2 class="text-white font-bold text-lg leading-tight">คำนวณโอกาสจากมุมมองผู้ว่าจ้าง (Player POV Simulator)</h2>
+      <p class="text-amber-100/70 text-xs">คำนวณโอกาสที่จะได้ทหาร Rank S ตามงบประมาณค่าหัว ด้วยระบบ Monte Carlo</p>
+    </div>
+  </div>
+  <div class="p-6 space-y-6">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+      <div class="flex flex-col gap-1">
+        <label class="text-sm font-bold text-stone-800" style="min-height:1.5rem;">💼 งบประมาณค่าหัว (ทอง)</label>
+        <input id="povBudget" type="number" min="0" step="1" value="1000" class="styled-input w-full rounded-lg px-4 py-3 text-base font-mono"/>
+        <p class="text-xs font-medium text-stone-600 mt-1">งบสำหรับการจำลองออกสัญญา</p>
+        <p id="povBudgetError" class="text-xs font-bold text-red-900 hidden">⚠ งบประมาณต้องไม่ติดลบ</p>
+      </div>
+      <div class="flex flex-col gap-1">
+        <label class="text-sm font-bold text-stone-800" style="min-height:1.5rem;">💰 ค่าหัวต่อใบจ้างวาน (ทอง)</label>
+        <input id="povPrice" type="number" min="1" step="1" value="100" class="styled-input w-full rounded-lg px-4 py-3 text-base font-mono"/>
+        <p class="text-xs font-medium text-stone-600 mt-1">ซิงค์จากระบบออกใบจ้างวานอัตโนมัติ</p>
+        <p id="povPriceError" class="text-xs font-bold text-red-900 hidden">⚠ ราคาต้องมากกว่า 0</p>
+      </div>
+      <div class="flex flex-col gap-1">
+        <label class="text-sm font-bold text-stone-800" style="min-height:1.5rem;">🔁 จำนวนรอบจำลอง (รอบ)</label>
+        <input id="povRounds" type="number" min="100" max="10000" step="100" value="1000" class="styled-input w-full rounded-lg px-4 py-3 text-base font-mono"/>
+        <p class="text-xs font-medium text-stone-600 mt-1">ช่วง 100–10,000 รอบเพื่อความแม่นยำ</p>
+        <p id="povRoundsError" class="text-xs font-bold text-red-900 hidden">⚠ ต้องอยู่ระหว่าง 100–10,000 รอบ</p>
+      </div>
+    </div>
+    <!-- Free Roll -->
+    <div class="freeroll-card space-y-4">
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <div class="flex items-center gap-3">
+          <span class="text-xl">🎁</span>
+          <div>
+            <p class="text-amber-900 font-bold text-sm">🎁 โบนัสใบจ้างวานฟรีจากกิลด์ (Free Roll Rule)</p>
+            <p class="text-stone-600 text-xs">ใบฟรีคำนวณจากการออกสัญญาจ่ายเงินเท่านั้น ไม่ทบทวีซ้อน</p>
+          </div>
+        </div>
+        <label class="toggle-wrap" onclick="toggleFreeRoll()">
+          <div id="freerollTrack" class="toggle-track on"><div class="toggle-thumb"></div></div>
+          <span id="freerollToggleText" class="text-amber-800 text-sm font-bold">เปิดใช้งาน</span>
+        </label>
+      </div>
+      <div id="freerollFields" class="flex flex-wrap items-center gap-3 text-sm text-stone-800 font-medium">
+        <span>ทุกๆ</span>
+        <input id="frX" type="number" min="1" step="1" value="10" class="freeroll-field" oninput="onPovInputChange()"/>
+        <span>ใบจ้างวานที่ออกด้วยค่าหัว จะได้รับใบจ้างวานฟรีจากกิลด์ทหาร</span>
+        <input id="frY" type="number" min="0" step="1" value="1" class="freeroll-field" oninput="onPovInputChange()"/>
+        <span>ฉบับ</span>
+      </div>
+      <div id="rollsPreview" class="text-xs text-stone-700 bg-stone-900/5 rounded-lg px-4 py-2 font-mono space-y-0.5"><p>กำลังคำนวณ...</p></div>
+    </div>
+    <div id="povBlockerPool"  class="sim-blocker hidden">🔒 ไม่สามารถคำนวณได้ — ทำเนียบทหารมีปัญหา กรุณาแก้ไขก่อน</div>
+    <div id="povBlockerRate"  class="sim-blocker hidden">🔒 ไม่สามารถคำนวณได้ — ผลรวมอัตราเกณฑ์ยศต้องเท่ากับ 100% พอดี</div>
+    <div id="povBlockerPrice" class="sim-blocker hidden">🔒 ไม่สามารถคำนวณได้ — ค่าหัวสัญญาต้องมากกว่า 0 ทอง</div>
+    <button id="povRunBtn" onclick="runPovSimulation()" class="btn-pov w-full py-4 rounded-xl flex items-center justify-center gap-3 shadow-md">
+      <span id="povBtnIcon" class="text-2xl">🎲</span>
+      <span id="povBtnText">คำนวณโชคชะตาจากมุมมองผู้ว่าจ้าง</span>
+    </button>
+  </div>
+</section>
+
+<!-- ══ SECTION 4 RESULTS ══ -->
+<section id="povResultsDashboard" class="hidden card rounded-2xl overflow-hidden animate-flash">
+  <div class="povres-card-header px-6 py-4 flex items-center justify-between flex-wrap gap-3">
+    <div class="flex items-center gap-3">
+      <span class="text-xl">🏆</span>
+      <div>
+        <h2 class="text-white font-bold text-lg leading-tight">ผลวิเคราะห์โชคชะตา Monte Carlo (มุมมองผู้ว่าจ้าง)</h2>
+        <p id="povResultSubtitle" class="text-amber-100/70 text-xs">ผลการจำลองล่าสุด</p>
+      </div>
+    </div>
+    <button onclick="exportPovCSV()" class="btn-csv px-5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 shadow">
+      <span>📊</span><span>ดาวน์โหลดรายงานสรุปโชคชะตา (CSV)</span>
+    </button>
+  </div>
+  <div class="p-6 space-y-8">
+    <div>
+      <p class="text-stone-700 text-xs font-bold uppercase tracking-wider mb-3">🎟️ ใบจ้างวานต่อรอบ</p>
+      <div class="grid grid-cols-3 gap-3">
+        <div class="pov-card pov-card-rolls text-center"><div class="pov-card-icon">💸</div><div class="pov-card-value" id="pov-paid">—</div><div class="pov-card-sub">ใบจ้างวานที่ออกด้วยค่าหัว</div></div>
+        <div class="pov-card pov-card-rolls text-center"><div class="pov-card-icon">🎁</div><div class="pov-card-value" id="pov-free">—</div><div class="pov-card-sub">ใบจ้างวานโบนัสฟรีจากกิลด์</div></div>
+        <div class="pov-card text-center" style="background:rgba(120,70,20,.12); border:1px solid rgba(120,70,20,.35)"><div class="pov-card-icon">⚔️</div><div class="pov-card-value" id="pov-total-rolls">—</div><div class="pov-card-sub">รวมใบจ้างวานทั้งหมดต่อรอบ</div></div>
+      </div>
+    </div>
+    <div>
+      <p class="text-stone-700 text-xs font-bold uppercase tracking-wider mb-3">📈 ความน่าจะเป็นในการได้ Rank S (SSR)</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="pov-card pov-card-chance space-y-2">
+          <div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="text-xl">✅</span><span class="text-stone-800 text-sm font-bold">โอกาสที่จะได้ Rank S อย่างน้อย 1 คน</span></div><span class="pov-card-value" id="pov-chance-ssr">—</span></div>
+          <div class="chance-bar-wrap"><div id="pov-bar-chance" class="chance-bar-green" style="width:0%"></div></div>
+        </div>
+        <div class="pov-card pov-card-nochance space-y-2">
+          <div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="text-xl">❌</span><span class="text-stone-800 text-sm font-bold">โอกาสที่จะไม่ได้ Rank S เลย</span></div><span class="pov-card-value" id="pov-chance-no-ssr">—</span></div>
+          <div class="chance-bar-wrap"><div id="pov-bar-nochance" class="chance-bar-red" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="text-stone-700 text-xs font-bold uppercase tracking-wider mb-3">👑 สถิติใบสัญญา Rank S ต่อรอบ</p>
+      <div class="grid grid-cols-3 gap-3">
+        <div class="pov-card pov-card-avg text-center"><div class="pov-card-icon">📊</div><div class="pov-card-value" id="pov-avg-ssr">—</div><div class="pov-card-sub">ค่าเฉลี่ย Rank S ที่ได้ต่อรอบ</div></div>
+        <div class="pov-card pov-card-best text-center"><div class="pov-card-icon">🌟</div><div class="pov-card-value" id="pov-best">—</div><div class="pov-card-sub">รอบที่ดวงดีที่สุด (Best Case)</div></div>
+        <div class="pov-card pov-card-worst text-center"><div class="pov-card-icon">💀</div><div class="pov-card-value" id="pov-worst">—</div><div class="pov-card-sub">รอบที่ดวงร้ายที่สุด (Worst Case)</div></div>
+      </div>
+    </div>
+    <div>
+      <p class="text-stone-700 text-xs font-bold uppercase tracking-wider mb-3">💡 สรุปข้อมูลเชิงลึกภารกิจ</p>
+      <div id="povInsightBox" class="insight-box shadow-sm"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 5 · HISTORY LOGGER ══ -->
+<section class="card rounded-2xl overflow-hidden" style="--card-rot:-0.3deg">
+  <div class="hist-card-header px-6 py-4 flex items-center justify-between flex-wrap gap-3">
+    <div class="flex items-center gap-3">
+      <span class="text-xl">📜</span>
+      <div>
+        <h2 class="text-white font-bold text-lg leading-tight">บันทึกสมุดตราประทับกิลด์ย้อนหลัง</h2>
+        <p class="text-amber-100/70 text-xs">บันทึกใบจ้างวาน 10 ครั้งล่าสุด (ออกสัญญาเดี่ยว + Monte Carlo)</p>
+      </div>
+    </div>
+    <button onclick="clearHistory()" class="btn-danger px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 shadow">
+      <span>🗑️</span><span>ล้างประวัติทั้งหมด</span>
+    </button>
+  </div>
+  <div class="p-6">
+    <div id="historyList" class="space-y-3"></div>
+    <div id="historyEmpty" class="text-center py-12 empty-state">
+      <div class="text-4xl mb-3">📭</div>
+      <p class="font-bold">สมุดบันทึกตราประทับกิลด์ยังว่างเปล่า</p>
+      <p class="text-xs mt-1">ออกใบจ้างวานหรือคำนวณ Monte Carlo เพื่อบันทึกประวัติอัตโนมัติ</p>
+    </div>
+  </div>
+</section>
+
+<footer class="text-center text-stone-500 text-xs font-medium pb-4">
+  ⚔ กระดานจ้างวานทหารรับจ้างแห่งอาณาจักรต่างโลก · เฟส 1–4 · Vanilla JS + Tailwind CSS
+</footer>
+</div>
+
+<script>
+'use strict';
+
+/* ══ CONSTANTS ══ */
+const RARITIES = ['SSR','SR','R','N'];
+const BADGE = {SSR:'badge-ssr',SR:'badge-sr',R:'badge-r',N:'badge-n'};
+const RARITY_TH = {SSR:'👑 SSR — Rank S วีรบุรุษไร้พ่าย',SR:'✨ SR — Rank A ยอดนักล่า',R:'🔵 R — Rank B ทหารฝีมือดี',N:'🌑 N — Rank C ทหารเกณฑ์ใหม่'};
+const RARITY_SHORT = {SSR:'Rank S วีรบุรุษไร้พ่าย',SR:'Rank A ยอดนักล่า',R:'Rank B ทหารฝีมือดี',N:'Rank C ทหารเกณฑ์ใหม่'};
+const RCARD = {SSR:'roster-card-ssr',SR:'roster-card-sr',R:'roster-card-r',N:'roster-card-n'};
+const RCNT  = {SSR:'roster-count-ssr',SR:'roster-count-sr',R:'roster-count-r',N:'roster-count-n'};
+const CHART_T = {SSR:'chart-fill-ssr-t',SR:'chart-fill-sr-t',R:'chart-fill-r-t',N:'chart-fill-n-t'};
+const CHART_A = {SSR:'chart-fill-ssr-a',SR:'chart-fill-sr-a',R:'chart-fill-r-a',N:'chart-fill-n-a'};
+const PITY_THRESHOLD = 90;
+
+const DEFAULT_CHARS = [
+  {name:'🌾 ชาวบ้าน (Villager)',rarity:'N'},
+  {name:'🔰 ผู้เริ่มต้น (Novice)',rarity:'N'},
+  {name:'🏹 พลธนู (Archer)',rarity:'R'},
+  {name:'🗡️ โจร (Thief)',rarity:'R'},
+  {name:'⚔️ อัศวินเกราะเหล็ก (Knight)',rarity:'SR'},
+  {name:'🔮 จอมเวท (Mage)',rarity:'SR'},
+  {name:'👑 ผู้กล้าในตำนาน (Hero)',rarity:'SSR'},
+  {name:'🐉 นักรบมังกร (Dragon Knight)',rarity:'SSR'},
+];
+
+/* ══ STATE ══ */
+let nextId = 1, pool = [], editingId = null;
+let simulationBlocked = false;
+let lastResults = [], lastPovSummary = null;
+let freeRollEnabled = true, pityEnabled = false;
+let history = [];
+const MAX_HISTORY = 10;
+
+/* ══ RATE HELPERS ══ */
+function getRates(){
+  return {SSR:parseFloat(document.getElementById('rate-ssr').value)||0,
+          SR:parseFloat(document.getElementById('rate-sr').value)||0,
+          R:parseFloat(document.getElementById('rate-r').value)||0,
+          N:parseFloat(document.getElementById('rate-n').value)||0};
+}
+function getRateTotal(){const r=getRates();return +(r.SSR+r.SR+r.R+r.N).toFixed(4);}
+function isRateValid(){return Math.abs(getRateTotal()-100)<0.001;}
+
+/* ══ RATE CHANGE ══ */
+function onRateChange(){
+  const rates=getRates();
+  const ids={SSR:'rate-ssr',SR:'rate-sr',R:'rate-r',N:'rate-n'};
+  RARITIES.forEach(k=>{const el=document.getElementById(ids[k]);if(parseFloat(el.value)<0){el.value=0;rates[k]=0;}});
+  const total=getRateTotal();
+  document.getElementById('totalValue').textContent=total.toFixed(1);
+  RARITIES.forEach(k=>{document.getElementById('bar-'+k.toLowerCase()).style.width=Math.min(rates[k],100)+'%';});
+  const ind=document.getElementById('totalIndicator'),ic=document.getElementById('totalIcon');
+  const wb=document.getElementById('rateWarnings');
+  if(isRateValid()){
+    ind.className='total-ok flex items-center gap-2 px-4 py-2 rounded-xl border text-sm font-semibold transition-all duration-300';
+    ic.textContent='✅';wb.classList.add('hidden');wb.innerHTML='';
+  } else {
+    ind.className='total-warn flex items-center gap-2 px-4 py-2 rounded-xl border text-sm font-semibold transition-all duration-300';
+    ic.textContent='❌';
+    const msg=total>100?`⚠ ผลรวมเกิน 100% อยู่ ${(total-100).toFixed(2)}%`:`⚠ ผลรวมยังไม่ครบ 100% ขาดอีก ${(100-total).toFixed(2)}%`;
+    wb.classList.remove('hidden');wb.innerHTML=`<p>${msg} — กรุณาแก้ไขก่อนดำเนินการ</p>`;
+  }
+  runPoolValidation();updateSummonButton();updatePovButton();onPovInputChange();
+}
+
+/* ══ POOL HELPERS ══ */
+function countByRarity(r){return pool.filter(c=>c.rarity===r).length;}
+function updatePoolCounts(){
+  RARITIES.forEach(r=>{const n=countByRarity(r);document.getElementById('count-'+r.toLowerCase()).textContent=n;document.getElementById('chip-'+r.toLowerCase()).textContent=n;});
+  document.getElementById('chip-total').textContent=pool.length;
+}
+
+/* ══ POOL VALIDATION ══ */
+function runPoolValidation(){
+  const rates=getRates(),errors=[];
+  RARITIES.forEach(r=>{if(rates[r]>0&&countByRarity(r)===0)errors.push(`ระดับ <strong>${RARITY_TH[r]}</strong> มีอัตราดรอป <strong>${rates[r]}%</strong> แต่ยังไม่มีนักผจญภัยในทำเนียบ`);});
+  simulationBlocked=errors.length>0;
+  const ban=document.getElementById('globalValidationBanner'),lst=document.getElementById('globalValidationList');
+  if(errors.length){ban.classList.remove('hidden');lst.innerHTML=errors.map(e=>`<li class="mt-1">${e}</li>`).join('');}
+  else{ban.classList.add('hidden');lst.innerHTML='';}
+  updateSummonButton();updatePovButton();
+}
+
+/* ══ BUTTON STATES ══ */
+function updateSummonButton(){
+  const btn=document.getElementById('summonBtn');
+  btn.disabled=simulationBlocked||!isRateValid();
+  document.getElementById('simBlockerPool').classList.toggle('hidden',!simulationBlocked);
+  document.getElementById('simBlockerRate').classList.toggle('hidden',isRateValid());
+}
+function updatePovButton(){
+  const budget=parseFloat(document.getElementById('povBudget').value);
+  const price=parseFloat(document.getElementById('povPrice').value);
+  const rounds=parseInt(document.getElementById('povRounds').value);
+  const priceOk=!isNaN(price)&&price>0;
+  const blocked=simulationBlocked||!isRateValid()||isNaN(budget)||budget<0||!priceOk||isNaN(rounds)||rounds<100||rounds>10000;
+  document.getElementById('povRunBtn').disabled=blocked;
+  document.getElementById('povBlockerPool').classList.toggle('hidden',!simulationBlocked);
+  document.getElementById('povBlockerRate').classList.toggle('hidden',isRateValid());
+  document.getElementById('povBlockerPrice').classList.toggle('hidden',priceOk);
+}
+
+/* ══ PITY TOGGLE ══ */
+function togglePity(){
+  pityEnabled=!pityEnabled;
+  const tr=document.getElementById('pityTrack'),tx=document.getElementById('pityToggleText'),inf=document.getElementById('pityInfo');
+  tr.classList.toggle('pity-on',pityEnabled);
+  tx.textContent=pityEnabled?'เปิดใช้งาน':'ปิดใช้งาน';
+  tx.className=pityEnabled?'text-indigo-900 font-bold text-sm':'text-slate-500 text-sm font-semibold';
+  inf.classList.toggle('hidden',!pityEnabled);
+}
+
+/* ══ FREE ROLL TOGGLE ══ */
+function toggleFreeRoll(){
+  freeRollEnabled=!freeRollEnabled;
+  const tr=document.getElementById('freerollTrack'),tx=document.getElementById('freerollToggleText'),f=document.getElementById('freerollFields');
+  tr.classList.toggle('on',freeRollEnabled);
+  tx.textContent=freeRollEnabled?'เปิดใช้งาน':'ปิดใช้งาน';
+  tx.className=freeRollEnabled?'text-amber-900 font-bold text-sm':'text-slate-500 text-sm font-semibold';
+  f.style.opacity=freeRollEnabled?'1':'0.4';f.style.pointerEvents=freeRollEnabled?'auto':'none';
+  onPovInputChange();
+}
+
+/* ══ PRICE SYNC ══ */
+function onSimPriceChange(){
+  const v=parseFloat(document.getElementById('simPrice').value)||0;
+  document.getElementById('povPrice').value = v > 0 ? v : 0;
+  onSimInputChange();onPovInputChange();
+}
+function onSimInputChange(){
+  const r=parseInt(document.getElementById('simRolls').value),p=parseFloat(document.getElementById('simPrice').value);
+  document.getElementById('simRollsError').classList.toggle('hidden',!(isNaN(r)||r<1));
+  document.getElementById('simPriceError').classList.toggle('hidden',!(isNaN(p)||p<0));
+  document.getElementById('simRolls').classList.toggle('input-error',isNaN(r)||r<1);
+  document.getElementById('simPrice').classList.toggle('input-error',isNaN(p)||p<0);
+}
+function onPovInputChange(){
+  const budget=parseFloat(document.getElementById('povBudget').value);
+  const price=parseFloat(document.getElementById('povPrice').value);
+  const rounds=parseInt(document.getElementById('povRounds').value);
+  const frX=parseInt(document.getElementById('frX').value);
+  const frY=parseInt(document.getElementById('frY').value);
+  document.getElementById('povBudgetError').classList.toggle('hidden',!(isNaN(budget)||budget<0));
+  document.getElementById('povPriceError').classList.toggle('hidden',!(isNaN(price)||price<=0));
+  document.getElementById('povRoundsError').classList.toggle('hidden',!(isNaN(rounds)||rounds<100||rounds>10000));
+  document.getElementById('povBudget').classList.toggle('input-error',isNaN(budget)||budget<0);
+  document.getElementById('povPrice').classList.toggle('input-error',isNaN(price)||price<=0);
+  document.getElementById('povRounds').classList.toggle('input-error',isNaN(rounds)||rounds<100||rounds>10000);
+  const prev=document.getElementById('rollsPreview');
+  if(!isNaN(budget)&&budget>=0&&!isNaN(price)&&price>0){
+    const paid=Math.floor(budget/price);
+    const free=freeRollEnabled&&!isNaN(frX)&&frX>0&&!isNaN(frY)&&frY>=0?Math.floor(paid/frX)*frY:0;
+    const total=paid+free;
+    const fStr=freeRollEnabled?`🎁 ใบจ้างวานโบนัสฟรี: <span class="text-amber-900 font-bold">${free.toLocaleString('th-TH')} ฉบับ</span> (ทุก ${frX} สัญญา แถม ${frY} ใบจ้างวาน)`:`🎁 ใบจ้างวานโบนัสฟรี: <span class="text-stone-500">ปิดใช้งาน</span>`;
+    prev.innerHTML=`<p>💸 ใบจ้างวานที่ใช้ทุนซื้อ: <span class="text-indigo-950 font-bold">${paid.toLocaleString('th-TH')} ครั้ง</span></p><p>${fStr}</p><p>🔮 รวมตราประทับรับสมัครต่อรอบ: <span class="text-stone-950 font-extrabold">${total.toLocaleString('th-TH')} ครั้ง</span></p>`;
+  } else {prev.innerHTML=`<p class="text-red-900 font-bold">⚠ กรุณาระบุงบประมาณและราคาจ้างสัญญาที่ถูกต้อง</p>`;}
+  updatePovButton();
+}
+
+/* ══ 2-STEP ROLL ENGINE ══ */
+function rollRarity(rates){
+  const rand=Math.random()*100;let cum=0;
+  for(const r of RARITIES){cum+=rates[r];if(rand<cum)return r;}
+  return RARITIES[RARITIES.length-1];
+}
+function rollCharacter(rarity){
+  const tier=pool.filter(c=>c.rarity===rarity);
+  return tier.length?tier[Math.floor(Math.random()*tier.length)]:null;
+}
+
+/* ══ PITY-AWARE ROLL ══ */
+function rollWithPity(rates,pityCounter){
+  if(pityEnabled&&pityCounter>=PITY_THRESHOLD-1){
+    return {rarity:'SSR',newCounter:0,wasPity:true};
+  }
+  const rarity=rollRarity(rates);
+  return {rarity,newCounter:rarity==='SSR'?0:pityCounter+1,wasPity:false};
+}
+
+/* ══ SINGLE SIMULATION ══ */
+function runSimulation(){
+  if(simulationBlocked||!isRateValid())return;
+  const rolls=parseInt(document.getElementById('simRolls').value);
+  const price=parseFloat(document.getElementById('simPrice').value);
+  onSimInputChange();
+  if(isNaN(rolls)||rolls<1||isNaN(price)||price<0)return;
+  const rates=getRates(),results=[];
+  let pityCounter=0,pityTriggers=0;
+  for(let i=1;i<=rolls;i++){
+    const {rarity,newCounter,wasPity}=rollWithPity(rates,pityCounter);
+    pityCounter=newCounter;
+    if(wasPity)pityTriggers++;
+    const char=rollCharacter(rarity);
+    results.push({rollNo:i,rarity,charName:char?char.name:`(ไม่พบตัวละครในยศ ${rarity})`,cost:price,wasPity});
+  }
+  lastResults=results;
+  renderSingleResults(results,rates,rolls,price,pityTriggers);
+  addHistory({type:'single',time:new Date(),rolls,price,results,pityEnabled,pityTriggers});
+}
+
+/* ══ SINGLE RESULTS RENDERER ══ */
+function renderSingleResults(results,rates,totalRolls,pricePerRoll,pityTriggers){
+  const dash=document.getElementById('resultsDashboard');
+  dash.classList.remove('hidden');dash.classList.remove('animate-flash');void dash.offsetWidth;dash.classList.add('animate-flash');
+  document.getElementById('resultSubtitle').textContent=`บันทึกล่าสุด · ${totalRolls} ครั้ง · ${new Date().toLocaleTimeString('th-TH')}`;
+  const cnt={SSR:0,SR:0,R:0,N:0};
+  results.forEach(r=>{if(cnt[r.rarity]!==undefined)cnt[r.rarity]++;});
+  const mostCommon=RARITIES.reduce((a,b)=>cnt[a]>=cnt[b]?a:b);
+  document.getElementById('sc-total').textContent=totalRolls.toLocaleString('th-TH');
+  document.getElementById('sc-gold').textContent=(totalRolls*pricePerRoll).toLocaleString('th-TH');
+  document.getElementById('sc-ssr').textContent=cnt.SSR.toLocaleString('th-TH');
+  document.getElementById('sc-common').textContent=RARITY_SHORT[mostCommon];
+  const ssrCard=document.getElementById('sc-ssr-card');
+  ssrCard.classList.remove('pulse-gold');
+  if(cnt.SSR>0){void ssrCard.offsetWidth;ssrCard.classList.add('pulse-gold');}
+  
+  const ptag=document.getElementById('pityActiveTag');
+  if(pityEnabled){ptag.classList.remove('hidden');ptag.textContent=pityTriggers>0?`✨ ระบบการันตีทำงาน (รับสิทธิ์ Rank S แล้ว ${pityTriggers} ครั้ง)`:'✨ ระบบการันตีเปิด';}
+  else ptag.classList.add('hidden');
+  
+  renderChart(rates,cnt,totalRolls);
+  
+  document.getElementById('compTableBody').innerHTML=RARITIES.map(r=>{
+    const target=rates[r],count=cnt[r],actual=totalRolls>0?+((count/totalRolls)*100).toFixed(2):0;
+    const delta=+(actual-target).toFixed(2),abs=Math.abs(delta);
+    const cls=abs < 1 ? 'delta-ok' : abs < 3 ? 'delta-mid' : 'delta-off';
+    const dStr=(delta >= 0 ? '+' : '') + delta.toFixed(2) + '%';
+    return `<tr class="tbl-row border-b divider text-stone-900">
+      <td class="px-4 py-3 font-semibold"><span class="${BADGE[r]} text-xs font-bold px-2.5 py-0.5 rounded-full">${r}</span></td>
+      <td class="px-4 py-3 text-right font-mono font-medium">${target.toFixed(1)}%</td>
+      <td class="px-4 py-3 text-right font-mono font-bold">${count.toLocaleString('th-TH')}</td>
+      <td class="px-4 py-3 text-right hidden sm:table-cell"><span class="font-mono font-semibold">${actual.toFixed(2)}%</span></td>
+      <td class="px-4 py-3 text-right"><span class="text-sm font-bold ${cls}">${dStr}</span></td>
+    </tr>`;
+  }).join('');
+  
+  const charCount={};
+  results.forEach(r=>{if(!charCount[r.charName])charCount[r.charName]={count:0,rarity:r.rarity};charCount[r.charName].count++;});
+  const ro={SSR:0,SR:1,R:2,N:3};
+  const sorted=Object.entries(charCount).sort((a,b)=>{const d=ro[a[1].rarity]-ro[b[1].rarity];return d!==0?d:b[1].count-a[1].count;});
+  const grid=document.getElementById('rosterGrid'),rEmp=document.getElementById('rosterEmpty');
+  if(!sorted.length){grid.innerHTML='';rEmp.classList.remove('hidden');}
+  else{rEmp.classList.add('hidden');grid.innerHTML=sorted.map(([name,info])=>{
+    const r=info.rarity,pct=+((info.count/totalRolls)*100).toFixed(1);
+    return `<div class="roster-card ${RCARD[r]}"><div class="flex items-center gap-2 min-w-0"><span class="${BADGE[r]} text-xs font-bold px-2 py-0.5 rounded-full flex-shrink-0">${r}</span><span class="text-stone-950 text-sm font-bold truncate">${escapeHtml(name)}</span></div><div class="flex items-center gap-1 flex-shrink-0"><span class="roster-count ${RCNT[r]}">×${info.count}</span><span class="text-stone-600 font-semibold text-xs">${pct}%</span></div></div>`;
+  }).join('');}
+  dash.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ══ VISUAL DUAL-BAR CHART ══ */
+function renderChart(rates,cnt,totalRolls){
+  const container=document.getElementById('chartContainer');
+  container.innerHTML=RARITIES.map(r=>{
+    const target=rates[r];
+    const actual=totalRolls>0?+((cnt[r]/totalRolls)*100).toFixed(2):0;
+    const delta=+(actual-target).toFixed(2);
+    const abs=Math.abs(delta);
+    const cls=abs<1?'delta-ok':abs<3?'delta-mid':'delta-off';
+    const tPct=target;
+    const aPct=actual;
+    return `<div class="chart-row">
+      <div class="chart-label flex items-center gap-1.5 flex-shrink-0" style="min-width:72px">
+        <span class="${BADGE[r]} text-xs font-bold px-2 py-0.5 rounded-full">${r}</span>
+      </div>
+      <div class="chart-bars flex-1">
+        <div class="flex items-center gap-2">
+          <div class="chart-track flex-1"><div class="chart-fill-theory ${CHART_T[r]}" style="width:${tPct}%"></div></div>
+          <span class="text-stone-600 font-medium text-xs w-16 text-right">${target.toFixed(1)}% คาดการณ์</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="chart-track flex-1"><div class="chart-fill-actual ${CHART_A[r]}" style="width:${aPct}%"></div></div>
+          <span class="${cls} text-xs font-bold w-16 text-right">${actual.toFixed(2)}% จริง</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ══ MONTE CARLO ══ */
+function runPovSimulation(){
+  if(simulationBlocked||!isRateValid())return;
+  const budget=parseFloat(document.getElementById('povBudget').value);
+  const price=parseFloat(document.getElementById('povPrice').value);
+  const rounds=parseInt(document.getElementById('povRounds').value);
+  const frX=parseInt(document.getElementById('frX').value);
+  const frY=parseInt(document.getElementById('frY').value);
+  if(isNaN(budget)||budget<0||isNaN(price)||price<=0||isNaN(rounds)||rounds<100||rounds>10000)return;
+  const paidRolls=Math.floor(budget/price);
+  const freeRolls=freeRollEnabled&&!isNaN(frX)&&frX>0&&!isNaN(frY)&&frY>=0?Math.floor(paidRolls/frX)*frY:0;
+  const totalRolls=paidRolls+freeRolls;
+  if(totalRolls===0){alert('งบประมาณค่าหัวทหารไม่เพียงพอสำหรับการออกสัญญาใบจ้างวาน');return;}
+  const btn=document.getElementById('povRunBtn');
+  btn.disabled=true;
+  document.getElementById('povBtnIcon').innerHTML='<div class="spinner"></div>';
+  document.getElementById('povBtnText').textContent='กำลังวิเคราะห์สมุดตราประทับกิลด์...';
+  setTimeout(()=>{
+    const rates=getRates();
+    let roundsWithSSR=0,totalSSR=0,bestSSR=0,worstSSR=Infinity;
+    for(let r=0;r<rounds;r++){
+      let ssrCount=0,pityCounter=0;
+      for(let roll=0;roll<totalRolls;roll++){
+        const {rarity,newCounter}=rollWithPity(rates,pityCounter);
+        pityCounter=newCounter;
+        if(rarity==='SSR')ssrCount++;
+      }
+      if(ssrCount>0)roundsWithSSR++;
+      totalSSR+=ssrCount;
+      if(ssrCount>bestSSR)bestSSR=ssrCount;
+      if(ssrCount<worstSSR)worstSSR=ssrCount;
+    }
+    if(worstSSR===Infinity)worstSSR=0;
+    const chanceSSR=+((roundsWithSSR/rounds)*100).toFixed(2);
+    const chanceNoSSR=+(100-chanceSSR).toFixed(2);
+    const avgSSR=+(totalSSR/rounds).toFixed(3);
+    lastPovSummary={budget,price,rounds,paidRolls,freeRolls,totalRolls,chanceSSR,chanceNoSSR,avgSSR,bestSSR,worstSSR,freeRollEnabled,frX:freeRollEnabled?frX:0,frY:freeRollEnabled?frY:0,ssrRate:rates.SSR,pityEnabled};
+    renderPovResults(lastPovSummary);
+    addHistory({type:'monte',time:new Date(),rounds,budget,price,paidRolls,freeRolls,totalRolls,chanceSSR,pityEnabled});
+    btn.disabled=false;
+    document.getElementById('povBtnIcon').textContent='🎲';
+    document.getElementById('povBtnText').textContent='คำนวณโชคชะตาจากมุมมองผู้ว่าจ้าง';
+  },30);
+}
+
+/* ══ POV RESULTS RENDERER ══ */
+function renderPovResults(s){
+  const dash=document.getElementById('povResultsDashboard');
+  dash.classList.remove('hidden');dash.classList.remove('animate-flash');void dash.offsetWidth;dash.classList.add('animate-flash');
+  document.getElementById('povResultSubtitle').textContent=`ตราประทับจำลองคัมภีร์ดวงชะตา ${s.rounds.toLocaleString('th-TH')} รอบ · ${new Date().toLocaleTimeString('th-TH')}${s.pityEnabled?' · ✨ ระบบการันตีเปิดใช้งาน':''}`;
+  document.getElementById('pov-paid').textContent=s.paidRolls.toLocaleString('th-TH');
+  document.getElementById('pov-free').textContent=s.freeRolls.toLocaleString('th-TH');
+  document.getElementById('pov-total-rolls').textContent=s.totalRolls.toLocaleString('th-TH');
+  document.getElementById('pov-chance-ssr').textContent=s.chanceSSR.toFixed(2)+'%';
+  document.getElementById('pov-chance-no-ssr').textContent=s.chanceNoSSR.toFixed(2)+'%';
+  document.getElementById('pov-bar-chance').style.width=s.chanceSSR+'%';
+  document.getElementById('pov-bar-nochance').style.width=s.chanceNoSSR+'%';
+  document.getElementById('pov-avg-ssr').textContent=s.avgSSR.toFixed(2)+' คน';
+  document.getElementById('pov-best').textContent=s.bestSSR+' คน';
+  document.getElementById('pov-worst').textContent=s.worstSSR+' คน';
+  const freeNote=s.freeRollEnabled&&s.freeRolls>0?` (ออกสัญญาจ่ายทอง ${s.paidRolls.toLocaleString('th-TH')} ครั้ง แถมโบนัสตรากิลด์ฟรีอีก ${s.freeRolls.toLocaleString('th-TH')} ครั้ง)`:'';
+  const pityNote=s.pityEnabled?' <span style="color:#312e81;font-size:.85em; font-weight:700;">(✨ เปิดใช้ระบบสัญญากลการันตี 90 ครั้ง)</span>':'';
+  let verdict=s.chanceSSR>=80?'🌟 อัตราดรอปมั่นคงสูงมาก — งบประมาณระดับนี้คู่ควรแก่การจัดตั้งทัพใหญ่กิลด์':s.chanceSSR>=50?'✅ โอกาสระดับมาตรฐาน — มีแนวโน้มสูงที่จะพบทหารฝีมือ Rank S':s.chanceSSR>=25?'⚠️ อัตราสุ่มค่อนข้างเบาบาง — แนะนำให้จัดเตรียมคลังงบประมาณเพิ่มเติม':'❗ อัตราดรอปเสี่ยงมาก — แนะนำให้เก็บสะสมทองคำเพิ่มหรือพึ่งพาระบบตราการันตี';
+  
+  document.getElementById('povInsightBox').innerHTML=`💡 <strong>สรุปบันทึกการประเมินจากวิหารจำลองชะตา ${s.rounds.toLocaleString('th-TH')} รอบ:</strong><br/>การลงทุนด้วยงบประมาณค่าหัวทหารรวม <strong>${s.budget.toLocaleString('th-TH')} ทอง</strong> (ตราสัญญาฉบับละ <strong>${s.price} ทอง</strong>) จะได้รับสิทธิ์อัญเชิญรวมทั้งหมด <strong>${s.totalRolls.toLocaleString('th-TH')} ครั้ง</strong>${freeNote}${pityNote}<br/>ตามทฤษฎีการจัดตั้งทัพ อัตรา Rank S ปกติอยู่ที่ <strong>${s.ssrRate}%</strong> ต่อสัญญา โดยจากการคำนวณแบบสถิติพบว่า กิลด์ของคุณจะมีโอกาสประมาณ <strong class="underline text-stone-950">${s.chanceSSR.toFixed(2)}%</strong> ที่จะได้รับสมัครทหารยศสูงสุด <strong class="text-amber-900">👑 Rank S วีรบุรุษไร้พ่าย</strong> อย่างน้อย 1 คน มาร่วมสังกัด และมีค่าเฉลี่ยความน่าจะเป็นในการได้ทหาร Rank S อยู่ที่ <strong>${s.avgSSR.toFixed(2)} คน</strong> ต่อการผลาญคลังทุนหนึ่งครั้ง<br/><span style="color:#44403c;font-size:.9em;font-weight:700;">${verdict}</span>`;
+  dash.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ══ HISTORY ══ */
+function addHistory(entry){
+  history.unshift(entry);
+  if(history.length>MAX_HISTORY)history.pop();
+  renderHistory();
+}
+function clearHistory(){
+  if(!history.length)return;
+  if(!confirm('ยืนยันการล้างประวัติสมุดตราประทับกิลด์ทั้งหมดหรือไม่?'))return;
+  history=[];renderHistory();
+}
+function renderHistory(){
+  const list=document.getElementById('historyList'),emp=document.getElementById('historyEmpty');
+  if(!history.length){list.innerHTML='';emp.classList.remove('hidden');return;}
+  emp.classList.add('hidden');
+  list.innerHTML=history.map((h,i)=>{
+    const t=h.time,ts=`${t.toLocaleDateString('th-TH',{day:'numeric',month:'short'})} ${t.toLocaleTimeString('th-TH')}`;
+    if(h.type==='single'){
+      const cnt={SSR:0,SR:0,R:0,N:0};h.results.forEach(r=>{if(cnt[r.rarity]!==undefined)cnt[r.rarity]++;});
+      const ssrTxt=cnt.SSR>0?`<span class="text-amber-900 font-extrabold">Rank S ×${cnt.SSR}</span>`:`<span class="text-stone-500 font-semibold">ไม่ได้ Rank S</span>`;
+      const pityBadge=h.pityEnabled?`<span class="history-badge history-badge-pity">✨ การันตีเปิด${h.pityTriggers>0?' ดรอปพิตี้แล้ว '+h.pityTriggers+' ครั้ง':''}</span>`:'';
+      return `<div class="history-item history-single animate-slide-in" style="animation-delay:${i*40}ms">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-1">
+          <div class="flex items-center gap-2"><span class="history-badge history-badge-single">📜 ออกจ้างวานเดี่ยว</span>${pityBadge}</div>
+          <span class="text-stone-600 font-semibold text-xs">${ts}</span>
+        </div>
+        <p class="text-stone-800 text-sm font-medium">ทำสัญญารวม <strong class="text-stone-950 font-extrabold">${h.rolls.toLocaleString('th-TH')}</strong> ครั้ง · จ่ายคลังทอง ${(h.rolls*h.price).toLocaleString('th-TH')} · ผลลัพธ์: ${ssrTxt} · Rank A ×${cnt.SR} · Rank B ×${cnt.R} · Rank C ×${cnt.N}</p>
+      </div>`;
+    } else {
+      const fStr=h.freeRollEnabled&&h.freeRolls>0?` + โบนัสกิลด์ ${h.freeRolls} ใบ`:'';
+      const pityBadge=h.pityEnabled?`<span class="history-badge history-badge-pity">✨ เปิดการันตี</span>`:'';
+      return `<div class="history-item history-monte animate-slide-in" style="animation-delay:${i*40}ms">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-1">
+          <div class="flex items-center gap-2"><span class="history-badge history-badge-monte">🎲 วิเคราะห์กิลด์ Monte Carlo</span>${pityBadge}</div>
+          <span class="text-stone-600 font-semibold text-xs">${ts}</span>
+        </div>
+        <p class="text-stone-800 text-sm font-medium">ประเมินดวงชะตา <strong class="text-stone-950 font-extrabold">${h.rounds.toLocaleString('th-TH')}</strong> รอบ · จัดงบลงทุนรวม ${h.budget.toLocaleString('th-TH')} ทอง · ออกสัญญา ${h.totalRolls} ใบจ้างวาน/รอบ${fStr} · โอกาสพบ Rank S: <strong class="text-emerald-900 font-extrabold">${h.chanceSSR.toFixed(2)}%</strong></p>
+      </div>`;
+    }
+  }).join('');
+}
+
+/* ══ CSV EXPORTS ══ */
+function exportSingleCSV(){
+  if(!lastResults.length)return;
+  const rows=lastResults.map(r=>[r.rollNo,r.rarity,`"${r.charName.replace(/"/g,'""')}"`,r.cost,r.wasPity?'สัญญารับรองการันตี':'จ้างวานปกติ'].join(','));
+  downloadCSV('﻿'+'ใบสัญญาครั้งที่,ระดับยศทหาร,นามเรียกขานนักล่า,ทุนจ้างสัญญา (ทอง),ประเภทข้อตกลงภารกิจ\r\n'+rows.join('\r\n'),'guild-mercenary-single-pull');
+}
+function exportPovCSV(){
+  if(!lastPovSummary)return;
+  const s=lastPovSummary;
+  const lines=['หัวข้อเงื่อนไขกิลด์,รายงานตัวเลขสถิติ',`งบประมาณผู้ว่าจ้างจ้างวานทั้งหมด (ทอง),${s.budget}`,`อัตราค่าหัวต่อใบสัญญา (ทอง),${s.price}`,`โบนัสใบจ้างวานฟรีจากกิลด์,${s.freeRollEnabled?`ออกจ่ายทองทุก ${s.frX} แถมฟรี ${s.frY} ครั้ง`:'ปิดเงื่อนไขโบนัส'}`,`ตรายางกลรับรองการันตีทหาร (Pity),${s.pityEnabled?'เปิดระบบบังคับดรอปยศสูงสุดเมื่อครบ 90 ครั้ง':'ปิดระบบการันตี'}`,`จำนวนลูปจำลองโชคชะตาคัมภีร์ (รอบ),${s.rounds}`,`จำนวนใบสัญญาซื้อตัวต่อหนึ่งรอบ,${s.paidRolls}`,`จำนวนใบสัญญาที่กิลด์แถมโบนัสให้ต่อรอบ,${s.freeRolls}`,`รวมใบจ้างวานในการคัดเลือกทหารทั้งหมดต่อรอบ,${s.totalRolls}`,`เกณฑ์อัตราดรอปยศสูงสุดตามทฤษฎีกิลด์ (%),${s.ssrRate}`,`เปอร์เซ็นต์โอกาสสัมฤทธิ์ผลได้ Rank S อย่างน้อย 1 คน (%),${s.chanceSSR.toFixed(2)}`,`เปอร์เซ็นต์โอกาสล้มเหลวไม่เจอ Rank S เลยสักคน (%),${s.chanceNoSSR.toFixed(2)}`,`ค่าเฉลี่ยสถิติจำนวนทหาร Rank S ที่เข้ามาต่อรอบ,${s.avgSSR.toFixed(3)}`,`สถิติดวงดีสุดคัดเจอทหาร Rank S มากสุดในหนึ่งรอบ,${s.bestSSR}`,`สถิติดวงร้ายสุดคัดเจอทหาร Rank S ต่ำสุดในหนึ่งรอบ,${s.worstSSR}`];
+  downloadCSV('﻿'+lines.join('\r\n'),'guild-mercenary-pov-analysis');
+}
+function downloadCSV(content,prefix){
+  const ts=new Date().toISOString().slice(0,19).replace(/[T:]/g,'-');
+  const blob=new Blob([content],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=Object.assign(document.createElement('a'),{href:url,download:`${prefix}-${ts}.csv`});
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+}
+
+/* ══ CHARACTER POOL — TABLE ══ */
+function renderTable(){
+  const tbody=document.getElementById('charTableBody'),empty=document.getElementById('emptyState');
+  if(!pool.length){tbody.innerHTML='';empty.classList.remove('hidden');return;}
+  empty.classList.add('hidden');
+  tbody.innerHTML=pool.map((char,idx)=>{
+    const ed=editingId===char.id;
+    return `<tr class="tbl-row border-b divider text-stone-900 font-medium">
+      <td class="py-3 pr-4 text-stone-500 text-xs">${idx+1}</td>
+      <td class="py-3 pr-4">${ed?`<input id="editNameInput" type="text" value="${escapeHtml(char.name)}" class="styled-input rounded-lg px-3 py-1.5 text-sm w-full max-w-xs" onkeydown="if(event.key==='Enter')saveEdit(${char.id})"/>`:`<span class="text-stone-950 font-bold">${escapeHtml(char.name)}</span>`}</td>
+      <td class="py-3 pr-4">${ed?`<select id="editRaritySelect" class="styled-select rounded-lg px-2 py-1.5 text-xs" style="min-width:130px">${RARITIES.map(r=>`<option value="${r}" ${char.rarity===r?'selected':''}>${RARITY_TH[r]}</option>`).join('')}</select>`:`<span class="${BADGE[char.rarity]} text-xs font-bold px-2.5 py-0.5 rounded-full">${char.rarity}</span>`}</td>
+      <td class="py-3 text-right space-x-2 whitespace-nowrap">${ed?`<button onclick="saveEdit(${char.id})" class="btn-save px-3 py-1.5 rounded-lg text-xs font-semibold">💾 บันทึก</button><button onclick="cancelEdit()" class="btn-cancel px-3 py-1.5 rounded-lg text-xs font-semibold">ยกเลิก</button>`:`<button onclick="startEdit(${char.id})" class="btn-edit px-3 py-1.5 rounded-lg text-xs font-semibold">✏️ แก้ไข</button><button onclick="deleteChar(${char.id})" class="btn-delete px-3 py-1.5 rounded-lg text-xs font-semibold">🗑️ ลบ</button>`}</td>
+    </tr>`;
+  }).join('');
+}
+
+/* ══ CHARACTER POOL — CRUD ══ */
+function submitCharacter(){
+  if(editingId!==null){saveEdit(editingId);return;}
+  const nameEl=document.getElementById('charName'),errEl=document.getElementById('charNameError');
+  const name=nameEl.value.trim();
+  if(!name){errEl.classList.remove('hidden');nameEl.focus();return;}
+  errEl.classList.add('hidden');
+  pool.push({id:nextId++,name,rarity:document.getElementById('charRarity').value});
+  nameEl.value='';afterPoolChange();
+}
+function startEdit(id){
+  editingId=id;
+  document.getElementById('formModeLabel').textContent='✏️ กำลังแก้ไขข้อมูลทหารสัญญา';
+  document.getElementById('submitBtnLabel').textContent='💾 บันทึกการแก้ไข';
+  document.getElementById('cancelEditBtn').classList.remove('hidden');
+  renderTable();const inp=document.getElementById('editNameInput');if(inp)inp.focus();
+}
+function saveEdit(id){
+  const inp=document.getElementById('editNameInput'),sel=document.getElementById('editRaritySelect');
+  if(!inp)return;const newName=inp.value.trim();
+  if(!newName){inp.style.borderColor='#b91c1c';inp.focus();return;}
+  const idx=pool.findIndex(c=>c.id===id);
+  if(idx!==-1){pool[idx].name=newName;pool[idx].rarity=sel?sel.value:pool[idx].rarity;}
+  cancelEdit();
+}
+function cancelEdit(){
+  editingId=null;
+  document.getElementById('formModeLabel').textContent='📜 ขึ้นทะเบียนทหารรับจ้าง/นักล่าใหม่';
+  document.getElementById('submitBtnLabel').textContent='📌 ขึ้นทะเบียนทหารรับจ้าง';
+  document.getElementById('cancelEditBtn').classList.add('hidden');
+  afterPoolChange();
+}
+function deleteChar(id){
+  const char=pool.find(c=>c.id===id);
+  if(!char||!confirm(`ยืนยันการลบรายชื่อ "${char.name}" (${char.rarity}) ออกจากทำเนียบกิลด์ทหารหรือไม่?`))return;
+  pool=pool.filter(c=>c.id!==id);if(editingId===id)cancelEdit();afterPoolChange();
+}
+function afterPoolChange(){updatePoolCounts();renderTable();runPoolValidation();}
+
+/* ══ UTILITY ══ */
+function escapeHtml(str){return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');}
+
+/* ══ INIT ══ */
+function init(){
+  DEFAULT_CHARS.forEach(c=>pool.push({id:nextId++,name:c.name,rarity:c.rarity}));
+  afterPoolChange();onRateChange();onSimInputChange();onPovInputChange();renderHistory();
+}
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
